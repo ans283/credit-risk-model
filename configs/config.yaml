@@ -1,0 +1,40 @@
+# Central config — read via credit_risk.config.load_config()
+paths:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  duckdb_file: data/processed/home_credit.duckdb
+  features_file: data/processed/features.parquet
+  models_dir: models
+  reports_dir: reports
+
+data:
+  target: TARGET
+  id_col: SK_ID_CURR
+  test_size: 0.2
+  valid_size: 0.2
+  random_state: 42
+
+# Kaggle Home Credit tables (file name without .csv -> DuckDB table name)
+tables:
+  - application_train
+  - application_test
+  - bureau
+  - bureau_balance
+  - previous_application
+  - installments_payments
+  - POS_CASH_balance
+  - credit_card_balance
+
+model:
+  cv_folds: 5
+  optuna_trials: 50
+  early_stopping_rounds: 100
+
+business:
+  lgd: 0.45            # Basel foundation-IRB LGD assumption for unsecured exposure
+  cost_false_negative: 5.0   # relative cost of approving a defaulter
+  cost_false_positive: 1.0   # relative cost of rejecting a good applicant
+
+monitoring:
+  psi_warning: 0.10
+  psi_alert: 0.25

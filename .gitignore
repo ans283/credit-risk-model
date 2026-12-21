@@ -1,0 +1,31 @@
+# Data & artifacts (large / licensed — never commit)
+data/raw/*
+data/processed/*
+data/external/*
+models/*
+mlruns/
+mlartifacts/
+*.duckdb
+*.duckdb.wal
+chroma_db/
+rag_corpus/regulations/*.pdf
+!**/.gitkeep
+
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
