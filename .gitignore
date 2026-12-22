@@ -4,6 +4,7 @@ data/processed/*
 data/external/*
 models/*
 mlruns/
+mlflow.db*
 mlartifacts/
 *.duckdb
 *.duckdb.wal

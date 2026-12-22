@@ -30,6 +30,18 @@ model:
   optuna_trials: 50
   early_stopping_rounds: 100
 
+scorecard:
+  # Prohibited grounds in lending (sex, marital status): never used as model inputs.
+  # They stay in the feature table so Phase 6 can measure fairness across them.
+  protected_features: [CODE_GENDER, NAME_FAMILY_STATUS]
+  min_iv: 0.02
+  max_correlation: 0.70      # on WoE values; the lower-IV feature of a pair is dropped
+  max_vif: 5.0
+  max_p_value: 0.01
+  base_score: 600            # score given to applicants at base_odds
+  base_odds: 20              # 20 good : 1 bad
+  pdo: 50                    # points to double the odds
+
 business:
   lgd: 0.45            # Basel foundation-IRB LGD assumption for unsecured exposure
   cost_false_negative: 5.0   # relative cost of approving a defaulter

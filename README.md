@@ -10,7 +10,7 @@ RAG layer that drafts regulatory-style model validation reports.
 
 | Model | AUC | Gini | KS | Brier |
 |---|---|---|---|---|
-| WoE Logistic Regression scorecard | – | – | – | – |
+| WoE Logistic Regression scorecard | 0.757 | 0.513 | 0.391 | 0.0682 |
 | XGBoost (Optuna) | – | – | – | – |
 | LightGBM (Optuna) | – | – | – | – |
 

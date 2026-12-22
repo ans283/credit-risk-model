@@ -1,0 +1,76 @@
+{
+  "model": "WoE logistic regression scorecard",
+  "features": [
+    "EXT_SOURCE_MEAN",
+    "EXT_SOURCE_3",
+    "EXT_SOURCE_PROD",
+    "DAYS_EMPLOYED",
+    "PAYMENT_RATE",
+    "BUR_DEBT_CREDIT_RATIO",
+    "AMT_GOODS_PRICE",
+    "BUR_DAYS_LAST_CREDIT",
+    "CREDIT_GOODS_RATIO",
+    "INST_DPD_MEAN_1Y",
+    "OCCUPATION_TYPE",
+    "ORGANIZATION_TYPE",
+    "PREV_CREDIT_TO_ASKED_MEAN",
+    "PREV_REFUSAL_RATE",
+    "INST_LATE_RATE",
+    "CC_UTILISATION_MEAN_6M",
+    "REGION_RATING_CLIENT_W_CITY",
+    "DAYS_LAST_PHONE_CHANGE",
+    "CC_ATM_DRAWINGS_CNT_MEAN",
+    "NAME_EDUCATION_TYPE",
+    "PREV_N_REFUSED_LAST_YEAR",
+    "CC_UTILISATION_MAX",
+    "DAYS_ID_PUBLISH",
+    "TOTALAREA_MODE",
+    "EXT_SOURCE_STD",
+    "AMT_ANNUITY",
+    "BUR_N_ACTIVE",
+    "FLAG_DOCUMENT_3",
+    "DAYS_REGISTRATION",
+    "PREV_CNT_PAYMENT_MEAN",
+    "BUR_ACTIVE_DAYS_TO_END_MEAN",
+    "PREV_HIGH_YIELD_SHARE",
+    "POS_N_LOANS",
+    "REG_CITY_NOT_LIVE_CITY",
+    "BUR_MAX_OVERDUE_AMT",
+    "OWN_CAR_AGE",
+    "POS_DPD_DEF_MAX"
+  ],
+  "excluded_protected_features": [
+    "CODE_GENDER",
+    "NAME_FAMILY_STATUS"
+  ],
+  "feature_counts": {
+    "iv_filter": 109,
+    "correlation_filter": 56,
+    "vif_filter": 56,
+    "final": 37
+  },
+  "metrics": {
+    "train": {
+      "auc": 0.7686486912931302,
+      "gini": 0.5372973825862604,
+      "ks": 0.40344197830135836,
+      "pr_auc": 0.25439062577344335,
+      "brier": 0.06720684191957355
+    },
+    "valid": {
+      "auc": 0.7620422320197732,
+      "gini": 0.5240844640395463,
+      "ks": 0.39783618249550273,
+      "pr_auc": 0.23773741171963408,
+      "brier": 0.06789673443991442
+    },
+    "test": {
+      "auc": 0.7565670578766067,
+      "gini": 0.5131341157532134,
+      "ks": 0.3913586872941323,
+      "pr_auc": 0.23236154081415356,
+      "brier": 0.06822604244170626
+    }
+  },
+  "valid_auc_with_protected_features": 0.7637265481894139
+}
