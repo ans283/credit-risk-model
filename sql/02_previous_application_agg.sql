@@ -31,6 +31,9 @@ SELECT
     AVG(RATE_DOWN_PAYMENT)                                                   AS PREV_DOWN_PAYMENT_RATE_MEAN,
     AVG(CNT_PAYMENT)                                                         AS PREV_CNT_PAYMENT_MEAN,
 
+    -- product mix: cash loans vs consumer (point-of-sale) loans
+    AVG(CASE WHEN NAME_CONTRACT_TYPE = 'Cash loans' THEN 1.0 ELSE 0 END)     AS PREV_CASH_LOAN_SHARE,
+
     -- pricing: high-yield (expensive) loans signal riskier past borrowing
     AVG(CASE WHEN NAME_YIELD_GROUP = 'high' THEN 1.0 ELSE 0 END)             AS PREV_HIGH_YIELD_SHARE,
 

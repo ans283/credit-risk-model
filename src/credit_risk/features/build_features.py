@@ -55,6 +55,13 @@ def build_query(con: duckdb.DuckDBPyConnection) -> str:
                 select_parts.append(f"{alias}.{col}")
         select_parts.append(f"CAST({alias}.SK_ID_CURR IS NOT NULL AS INTEGER) AS {flag}")
         joins.append(f"LEFT JOIN {alias} ON app.SK_ID_CURR = {alias}.SK_ID_CURR")
+        
+        
+    # Cross-table features: need columns from more than one source
+    select_parts += [
+        "bur.BUR_ACTIVE_DEBT_SUM / NULLIF(app.AMT_INCOME_TOTAL, 0) AS DEBT_INCOME_RATIO",
+        "app.AMT_CREDIT / NULLIF(prev.PREV_AMT_CREDIT_MEAN, 0) AS CREDIT_VS_PREV_MEAN",
+    ]
 
     return (
         "WITH " + ",\n".join(ctes)
