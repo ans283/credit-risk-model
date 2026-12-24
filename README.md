@@ -8,11 +8,20 @@ RAG layer that drafts regulatory-style model validation reports.
 
 ## Results
 
-| Model | AUC | Gini | KS | Brier |
-|---|---|---|---|---|
-| WoE Logistic Regression scorecard | 0.757 | 0.513 | 0.391 | 0.0682 |
-| XGBoost (Optuna) | – | – | – | – |
-| LightGBM (Optuna) | – | – | – | – |
+Test split: 61,503 applicants that were not used for training, tuning or model choice.
+
+| Model | AUC | Gini | KS | Brier | Defaulters in riskiest 10% |
+|---|---|---|---|---|---|
+| WoE Logistic Regression scorecard | 0.757 | 0.513 | 0.391 | 0.0682 | 33.4% |
+| XGBoost (Optuna) | 0.783 | 0.566 | 0.431 | 0.0663 | 36.8% |
+| **LightGBM (Optuna), selected** | 0.783 | 0.566 | 0.427 | 0.0662 | 36.9% |
+
+- LightGBM beats the scorecard by 0.026 AUC (95% paired bootstrap interval 0.023 to 0.030).
+- LightGBM and XGBoost are tied on test (gap -0.0001, interval -0.0013 to 0.0010).
+  LightGBM was selected on cross-validation AUC (0.7900 vs 0.7896), a very small margin.
+- Gender and family status are not model inputs.
+- No class weighting: on validation it left AUC about the same but raised LightGBM's average
+  predicted PD to 36.8%, against an actual default rate of 8.1%.
 
 ## Project structure
 
@@ -56,12 +65,27 @@ Optional extras: `pip install -e ".[rag,api]"`.
 python -m credit_risk.data.load_data
 ```
 
+## Run the pipeline
+
+```powershell
+python -m credit_risk.features.build_features
+python -m credit_risk.models.baseline_lr
+python -m credit_risk.models.tune_optuna --model lightgbm
+python -m credit_risk.models.train_gbm --model lightgbm
+python -m credit_risk.models.tune_optuna --model xgboost
+python -m credit_risk.models.train_gbm --model xgboost
+python -m credit_risk.models.compare_models
+```
+
+Tuning is the slow part and can be stopped and resumed: finished trials are kept in `optuna.db`.
+See all runs with `mlflow ui --backend-store-uri sqlite:///mlflow.db`.
+
 ## Roadmap
 
-- [ ] Phase 1 – Data setup and EDA
-- [ ] Phase 2 – SQL feature engineering
-- [ ] Phase 3 – WoE logistic regression scorecard
-- [ ] Phase 4 – XGBoost / LightGBM + Optuna + MLflow
+- [x] Phase 1 – Data setup and EDA
+- [x] Phase 2 – SQL feature engineering
+- [x] Phase 3 – WoE logistic regression scorecard
+- [x] Phase 4 – XGBoost / LightGBM + Optuna + MLflow
 - [ ] Phase 5 – PD calibration and business evaluation
 - [ ] Phase 6 – SHAP / LIME / reason codes / fairness
 - [ ] Phase 7 – RAG regulatory reporting layer

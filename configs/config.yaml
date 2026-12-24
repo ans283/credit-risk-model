@@ -27,7 +27,9 @@ tables:
 
 model:
   cv_folds: 5
-  optuna_trials: 50
+  optuna_trials: 30           # per library; pass --trials to add more later
+  tune_learning_rate: 0.1     # fast, for comparing parameters
+  final_learning_rate: 0.03   # slower and more accurate, for the final model
   early_stopping_rounds: 100
 
 scorecard:

@@ -10,7 +10,6 @@ Usage:
 from __future__ import annotations
 
 import json
-import os
 from dataclasses import dataclass
 
 import joblib
@@ -21,7 +20,7 @@ from optbinning import BinningProcess
 from scipy.stats import norm
 from sklearn.linear_model import LogisticRegression
 
-from credit_risk.config import PROJECT_ROOT, load_config
+from credit_risk.config import load_config
 from credit_risk.data.split import load_split
 from credit_risk.evaluation.metrics import evaluate
 from credit_risk.features.woe import (
@@ -31,6 +30,7 @@ from credit_risk.features.woe import (
     iv_table,
     transform_woe,
 )
+from credit_risk.tracking import setup_mlflow
 
 
 def fit_logit(woe: pd.DataFrame, y: pd.Series) -> LogisticRegression:
@@ -175,10 +175,7 @@ def main() -> None:
     }, indent=2), encoding="utf-8")
     joblib.dump(card, models / "scorecard.joblib")
 
-    mlflow.set_tracking_uri(
-        os.getenv("MLFLOW_TRACKING_URI", f"sqlite:///{(PROJECT_ROOT / 'mlflow.db').as_posix()}")
-    )
-    mlflow.set_experiment("credit-risk")
+    setup_mlflow()
     with mlflow.start_run(run_name="woe_logistic_scorecard"):
         mlflow.log_params({k: v for k, v in sc.items()} | {"n_features": len(card.features)})
         mlflow.log_metrics({f"{sp}_{m}": v for sp, d in results.items() for m, v in d.items()})

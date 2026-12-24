@@ -1,0 +1,15 @@
+{
+  "library": "xgboost",
+  "tuning_cv_auc": 0.7887425639281435,
+  "tuning_learning_rate": 0.1,
+  "trials_completed": 19,
+  "trials_pruned": 11,
+  "params": {
+    "max_depth": 3,
+    "min_child_weight": 21.46551092458045,
+    "colsample_bytree": 0.25464856122519486,
+    "subsample": 0.9771617051610834,
+    "reg_alpha": 0.03292846157870854,
+    "reg_lambda": 92.41295418153871
+  }
+}

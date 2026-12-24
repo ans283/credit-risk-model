@@ -5,6 +5,7 @@ data/external/*
 models/*
 mlruns/
 mlflow.db*
+optuna.db*
 mlartifacts/
 *.duckdb
 *.duckdb.wal

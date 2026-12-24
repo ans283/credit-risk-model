@@ -1,0 +1,15 @@
+{
+  "library": "lightgbm",
+  "tuning_cv_auc": 0.7890471152772752,
+  "tuning_learning_rate": 0.1,
+  "trials_completed": 20,
+  "trials_pruned": 10,
+  "params": {
+    "num_leaves": 12,
+    "min_data_in_leaf": 830,
+    "feature_fraction": 0.18372256253795344,
+    "bagging_fraction": 0.9666978653944621,
+    "lambda_l1": 0.0705813027351884,
+    "lambda_l2": 74.70760435482788
+  }
+}
