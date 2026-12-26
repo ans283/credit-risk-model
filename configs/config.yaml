@@ -48,6 +48,9 @@ business:
   lgd: 0.45            # Basel foundation-IRB LGD assumption for unsecured exposure
   cost_false_negative: 5.0   # relative cost of approving a defaulter
   cost_false_positive: 1.0   # relative cost of rejecting a good applicant
+  # Profit margin on a repaid loan = lgd * cost_false_positive / cost_false_negative = 9%
+  sensitivity_lgd: [0.30, 0.45, 0.60]
+  sensitivity_margin: [0.05, 0.09, 0.13]
 
 monitoring:
   psi_warning: 0.10

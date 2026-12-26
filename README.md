@@ -23,6 +23,30 @@ Test split: 61,503 applicants that were not used for training, tuning or model c
 - No class weighting: on validation it left AUC about the same but raised LightGBM's average
   predicted PD to 36.8%, against an actual default rate of 8.1%.
 
+### Calibration and business value
+
+- **PDs match reality:** the average predicted PD on test is 8.05% and the actual default rate
+  is 8.07%. Platt scaling and isotonic regression did not improve log loss on validation, so
+  the PDs are used as they are.
+- **Approval cutoff: PD below 16.7%.** This is the break-even point for a 45% loss given
+  default and a 9% margin, and was fixed before looking at the test split.
+
+| Policy on test applicants | Approved | Default rate among approved | Profit (millions) |
+|---|---|---|---|
+| Approve everyone | 100% | 8.1% | 1,826 |
+| Scorecard | 87.5% | 5.7% | 1,985 |
+| **LightGBM** | 87.2% | 5.2% | 2,049 |
+
+LightGBM earns 3.2% more than the scorecard (gap 64 million, 95% interval 47 to 81 million).
+
+![Calibration](reports/figures/06_calibration.png)
+![Approval rate against default rate](reports/figures/07_approval_vs_bad_rate.png)
+
+Limits: LGD and margin are assumptions, not Home Credit figures, and profit changes a lot with
+them (see `test_sensitivity` in `reports/business_evaluation.json`). Exposure is the full loan
+amount, in the dataset's unnamed currency. Only applicants who were given a loan have a known
+outcome, so results may not hold for people who would have been rejected.
+
 ## Project structure
 
 ```
@@ -75,6 +99,8 @@ python -m credit_risk.models.train_gbm --model lightgbm
 python -m credit_risk.models.tune_optuna --model xgboost
 python -m credit_risk.models.train_gbm --model xgboost
 python -m credit_risk.models.compare_models
+python -m credit_risk.models.calibrate
+python -m credit_risk.evaluation.business
 ```
 
 Tuning is the slow part and can be stopped and resumed: finished trials are kept in `optuna.db`.
@@ -86,7 +112,7 @@ See all runs with `mlflow ui --backend-store-uri sqlite:///mlflow.db`.
 - [x] Phase 2 – SQL feature engineering
 - [x] Phase 3 – WoE logistic regression scorecard
 - [x] Phase 4 – XGBoost / LightGBM + Optuna + MLflow
-- [ ] Phase 5 – PD calibration and business evaluation
+- [x] Phase 5 – PD calibration and business evaluation
 - [ ] Phase 6 – SHAP / LIME / reason codes / fairness
 - [ ] Phase 7 – RAG regulatory reporting layer
 - [ ] Phase 8 – FastAPI, Docker, CI, PSI monitoring

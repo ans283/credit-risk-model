@@ -1,0 +1,165 @@
+{
+  "assumptions": {
+    "lgd": 0.45,
+    "margin": 0.09,
+    "exposure": "AMT_CREDIT"
+  },
+  "cutoff": 0.16666666666666666,
+  "validation_check": {
+    "best_cutoff": 0.15000000000000002,
+    "best_profit": 2062179305.37,
+    "profit_at_cutoff": 2058121074.96
+  },
+  "test_policies": {
+    "approve_everyone": {
+      "cutoff": null,
+      "approval_rate": 1.0,
+      "bad_rate_approved": 0.08072776937710356,
+      "defaulters_rejected": 0.0,
+      "good_applicants_rejected": 0.0,
+      "profit": 1826461697.85,
+      "return_on_lending": 0.04961730874515256
+    },
+    "scorecard": {
+      "cutoff": 0.16666666666666666,
+      "approval_rate": 0.874591483342276,
+      "bad_rate_approved": 0.05675776166573713,
+      "defaulters_rejected": 0.3850956696878147,
+      "good_applicants_rejected": 0.10260355866850614,
+      "profit": 1984971535.83,
+      "return_on_lending": 0.05968929821363081
+    },
+    "lightgbm": {
+      "cutoff": 0.16666666666666666,
+      "approval_rate": 0.8722176154008747,
+      "bad_rate_approved": 0.052456938334203264,
+      "defaulters_rejected": 0.43323262839879156,
+      "good_applicants_rejected": 0.10095864728147441,
+      "profit": 2048967302.2199998,
+      "return_on_lending": 0.0626159617920149
+    }
+  },
+  "test_profit_gaps_95ci": {
+    "vs_approve_everyone": {
+      "gap": 222505604.37,
+      "ci_low": 197257141.54102418,
+      "ci_high": 247754067.19897583
+    },
+    "vs_scorecard": {
+      "gap": 63995766.39,
+      "ci_low": 47008009.91220614,
+      "ci_high": 80983522.86779386
+    }
+  },
+  "test_expected_loss": {
+    "all_applicants": {
+      "expected": 1237213839.93269,
+      "actual": 1238771991.375
+    },
+    "approved": {
+      "expected": 726920723.0664122,
+      "actual": 746734502.475
+    }
+  },
+  "test_sensitivity": [
+    {
+      "lgd": 0.3,
+      "margin": 0.05,
+      "cutoff": 0.14285714285714288,
+      "approval_rate": 0.8399590263889566,
+      "bad_rate_approved": 0.048935346496322106,
+      "defaulters_rejected": 0.49083585095669685,
+      "good_applicants_rejected": 0.13099154550921505,
+      "profit": 1051570593.9000001,
+      "return_on_lending": 0.03324351815139923
+    },
+    {
+      "lgd": 0.3,
+      "margin": 0.09,
+      "cutoff": 0.23076923076923075,
+      "approval_rate": 0.9264588719249468,
+      "bad_rate_approved": 0.06082836082836083,
+      "defaulters_rejected": 0.30191339375629406,
+      "good_applicants_rejected": 0.05348615090735435,
+      "profit": 2324632964.9399996,
+      "return_on_lending": 0.06733588069378474
+    },
+    {
+      "lgd": 0.3,
+      "margin": 0.13,
+      "cutoff": 0.3023255813953489,
+      "approval_rate": 0.9593027982374843,
+      "bad_rate_approved": 0.06764406779661017,
+      "defaulters_rejected": 0.19617321248741187,
+      "good_applicants_rejected": 0.027043758180338887,
+      "profit": 3646932366.96,
+      "return_on_lending": 0.10252823006813919
+    },
+    {
+      "lgd": 0.45,
+      "margin": 0.05,
+      "cutoff": 0.1,
+      "approval_rate": 0.7525811749020374,
+      "bad_rate_approved": 0.04022814673983494,
+      "defaulters_rejected": 0.6249748237663646,
+      "good_applicants_rejected": 0.2142629735752945,
+      "profit": 859648454.325,
+      "return_on_lending": 0.030061586787893557
+    },
+    {
+      "lgd": 0.45,
+      "margin": 0.09,
+      "cutoff": 0.16666666666666666,
+      "approval_rate": 0.8722176154008747,
+      "bad_rate_approved": 0.052456938334203264,
+      "defaulters_rejected": 0.43323262839879156,
+      "good_applicants_rejected": 0.10095864728147441,
+      "profit": 2048967302.2199998,
+      "return_on_lending": 0.0626159617920149
+    },
+    {
+      "lgd": 0.45,
+      "margin": 0.13,
+      "cutoff": 0.22413793103448273,
+      "approval_rate": 0.9225241045152269,
+      "bad_rate_approved": 0.06034756248017202,
+      "defaulters_rejected": 0.3103726082578046,
+      "good_applicants_rejected": 0.05702359475043334,
+      "profit": 3319993596.735,
+      "return_on_lending": 0.09650958805904244
+    },
+    {
+      "lgd": 0.6,
+      "margin": 0.05,
+      "cutoff": 0.07692307692307693,
+      "approval_rate": 0.675820691673577,
+      "bad_rate_approved": 0.03399494767232046,
+      "defaulters_rejected": 0.7154078549848942,
+      "good_applicants_rejected": 0.28982277406346174,
+      "profit": 717082233.975,
+      "return_on_lending": 0.027684158239230053
+    },
+    {
+      "lgd": 0.6,
+      "margin": 0.09,
+      "cutoff": 0.13043478260869565,
+      "approval_rate": 0.8198949644732777,
+      "bad_rate_approved": 0.046523618768095826,
+      "defaulters_rejected": 0.5274924471299094,
+      "good_applicants_rejected": 0.14959850012381054,
+      "profit": 1813006177.3799999,
+      "return_on_lending": 0.058547813167727815
+    },
+    {
+      "lgd": 0.6,
+      "margin": 0.13,
+      "cutoff": 0.17808219178082194,
+      "approval_rate": 0.8844771799749606,
+      "bad_rate_approved": 0.054303467039229385,
+      "defaulters_rejected": 0.4050352467270896,
+      "good_applicants_rejected": 0.0900986946832219,
+      "profit": 3040770532.2749996,
+      "return_on_lending": 0.0917977970580644
+    }
+  ]
+}
